@@ -4,7 +4,7 @@ import random
 class Chef:
     """ Una primera versión de la clase «Chef» para el proyecto final. Solo
     contiene propiedades y métodos de asignación. Puede que tenga un plato o puede que no """
-    def __init__(self, x:int, y:int, imagen_x:int, imagen_y:int, plato:bool):
+    def __init__(self, x:int, y:int, imagen_x:int, imagen_y:int, plato:bool, invertir: bool):
         """self.x indica la posicion x del chef en el tablero
         self.y indica la posicion y del chef en el tablero
         imagen_x e imagen_y son las coordenadas para elegir la imagen que queremos usar de resources"""
@@ -13,8 +13,11 @@ class Chef:
         self.imagen_x=imagen_x
         self.imagen_y=imagen_y
         self.plato=plato
-        self.imagen = (0, imagen_x, imagen_y, 16, 16, 2)
-        valor = 0
+        if invertir==True:
+            self.imagen = (0, imagen_x, imagen_y, -16, 16, 2)
+        else:
+            self.imagen = (0, imagen_x, imagen_y, 16, 16, 2)
+        valor = 1
         if valor == 1:
             self.tiene_plato = True
         else:

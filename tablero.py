@@ -66,8 +66,8 @@ class Tablero:
         self.__pedidos=[]
 
         # Creación de los dos chefs en sus posiciones iniciales
-        self.chef1=Chef(self.ancho//2, 64, 0, 0, False)
-        self.chef2=Chef(self.ancho//2, 128, 0, 112, False)
+        self.chef1=Chef(self.ancho//2, 64, 0, 0, False, False)
+        self.chef2=Chef(self.ancho//2, 128, 0, 112, False, False)
 
         pyxel.init(self.ancho, self.alto, title="Juego cocina", display_scale=4)
         pyxel.load("assets/resources.pyxres")
@@ -123,27 +123,27 @@ class Tablero:
         if pyxel.btn(pyxel.KEY_A):
             self.chef1.mover("izquierda", self.ancho, self.alto)
             if self.chef1.tiene_plato==True:
-                self.chef1=Chef(self.chef1.x, self.chef1.y, 80, 0, True)
+                self.chef1=Chef(self.chef1.x, self.chef1.y, 80, 0, True, True)
             elif self.chef1.tiene_plato==False:
-                self.chef1=Chef(self.chef1.x, self.chef1.y, 32, 0, False)
+                self.chef1=Chef(self.chef1.x, self.chef1.y, 32, 0, False, True)
         if pyxel.btn(pyxel.KEY_D):
             self.chef1.mover("derecha", self.ancho, self.alto)
             if self.chef1.tiene_plato==True:
-                self.chef1=Chef(self.chef1.x, self.chef1.y, 80, 0, True)
+                self.chef1=Chef(self.chef1.x, self.chef1.y, 80, 0, True, False)
             elif self.chef1.tiene_plato==False:
-                self.chef1=Chef(self.chef1.x, self.chef1.y, 32, 0, False)
+                self.chef1=Chef(self.chef1.x, self.chef1.y, 32, 0, False, False)
         if pyxel.btn(pyxel.KEY_W):
             self.chef1.mover("arriba", self.ancho, self.alto)
             if self.chef1.tiene_plato==True:
-                self.chef1=Chef(self.chef1.x, self.chef1.y, 64, 0, True)
+                self.chef1=Chef(self.chef1.x, self.chef1.y, 64, 0, True, False)
             elif self.chef1.tiene_plato==False:
-                self.chef1=Chef(self.chef1.x, self.chef1.y, 16, 0, False)
+                self.chef1=Chef(self.chef1.x, self.chef1.y, 16, 0, False, False)
         if pyxel.btn(pyxel.KEY_S):
             self.chef1.mover("abajo", self.ancho, self.alto)
             if self.chef1.tiene_plato==True:
-                self.chef1=Chef(self.chef1.x, self.chef1.y, 48, 0, True)
+                self.chef1=Chef(self.chef1.x, self.chef1.y, 48, 0, True, False)
             elif self.chef1.tiene_plato==False:
-                self.chef1=Chef(self.chef1.x, self.chef1.y, 0, 0, False)
+                self.chef1=Chef(self.chef1.x, self.chef1.y, 0, 0, False, False)
 
         # Movimiento del Chef 2 (Flechas)
         if pyxel.btn(pyxel.KEY_LEFT):
