@@ -13,7 +13,7 @@ class Chef:
         self.imagen_x=imagen_x
         self.imagen_y=imagen_y
         self.plato=plato
-        self.imagen = (0, imagen_x, imagen_y, 16, 16)
+        self.imagen = (0, imagen_x, imagen_y, 16, 16, 2)
         valor = 0
         if valor == 1:
             self.tiene_plato = True
@@ -58,8 +58,8 @@ class Chef:
     def imagen(self, imagen: tuple):
         if not isinstance(imagen, tuple):
             raise TypeError("La imagen tiene que ser una tupla")
-        elif len(imagen) != 5:
-            raise ValueError("La imagen tiene que ser una tupla con 5 elementos")
+        elif len(imagen) != 6:
+            raise ValueError("La imagen tiene que ser una tupla con 6 elementos")
         else:
             self.__imagen = imagen
 

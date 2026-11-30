@@ -172,7 +172,7 @@ class Tablero:
                 u, v=SPRITES_CASILLAS[codigo]
                 x=col*TAM_CASILLA
                 y=ALTO_COMANDAS+fila*TAM_CASILLA
-                pyxel.blt(x, y, 0, u, v, TAM_CASILLA, TAM_CASILLA)
+                pyxel.blt(x, y, 0, u, v, TAM_CASILLA, TAM_CASILLA, 2)
 
         # Dibujo de los dos chefs
         pyxel.blt(self.chef1.x, self.chef1.y, *self.chef1.imagen)
