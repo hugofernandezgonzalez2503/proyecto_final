@@ -14,7 +14,7 @@ class Chef:
         self.imagen_y=imagen_y
         self.plato=plato
         self.imagen = (0, imagen_x, imagen_y, 16, 16)
-        valor = random.randint(0, 1)
+        valor = 0
         if valor == 1:
             self.tiene_plato = True
         else:
