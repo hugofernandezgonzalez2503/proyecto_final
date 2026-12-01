@@ -1,6 +1,3 @@
-import random
-
-
 class Chef:
     """ Una primera versión de la clase «Chef» para el proyecto final. Solo
     contiene propiedades y métodos de asignación. Puede que tenga un plato o puede que no """
@@ -13,6 +10,7 @@ class Chef:
         self.imagen_x=imagen_x
         self.imagen_y=imagen_y
         self.plato=plato
+        self.invertir=invertir
         if invertir==True:
             self.imagen = (0, imagen_x, imagen_y, -16, 16, 2)
         else:
@@ -75,13 +73,7 @@ class Chef:
 
 
     def mover(self, direccion: str, tamaño_x_tablero: int, tamaño_y_tablero: int):
-        """
-        Este es un ejemplo de cómo mover al chef horizontalmente. No se tienen en cuenta
-        los obstáculos del tablero.
-        :param direction: una cadena que puede ser «left» o «right»
-        :param board_x_size: el tamaño horizontal del tablero, para comprobar los
-         límites
-        """
+        """"""
         DIRECTIONS = ("izquierda", "derecha", "arriba", "abajo")
         # Comprobación del tipo y el valor de los parámetros
         if not isinstance(direccion, str):
