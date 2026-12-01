@@ -148,12 +148,28 @@ class Tablero:
         # Movimiento del Chef 2 (Flechas)
         if pyxel.btn(pyxel.KEY_LEFT):
             self.chef2.mover("izquierda", self.ancho, self.alto)
+            if self.chef2.tiene_plato==True:
+                self.chef2=Chef(self.chef2.x, self.chef2.y, 80, 112, True, True)
+            elif self.chef2.tiene_plato==False:
+                self.chef2=Chef(self.chef2.x, self.chef2.y, 32, 112, False, True)
         if pyxel.btn(pyxel.KEY_RIGHT):
             self.chef2.mover("derecha", self.ancho, self.alto)
+            if self.chef2.tiene_plato==True:
+                self.chef2=Chef(self.chef2.x, self.chef2.y, 80, 112, True, False)
+            elif self.chef2.tiene_plato==False:
+                self.chef2=Chef(self.chef2.x, self.chef2.y, 32, 112, False, False)
         if pyxel.btn(pyxel.KEY_UP):
             self.chef2.mover("arriba", self.ancho, self.alto)
+            if self.chef2.tiene_plato==True:
+                self.chef2=Chef(self.chef2.x, self.chef2.y, 64, 112, True, False)
+            elif self.chef2.tiene_plato==False:
+                self.chef2=Chef(self.chef2.x, self.chef2.y, 16, 112, False, False)
         if pyxel.btn(pyxel.KEY_DOWN):
             self.chef2.mover("abajo", self.ancho, self.alto)
+            if self.chef2.tiene_plato==True:
+                self.chef2=Chef(self.chef2.x, self.chef2.y, 48, 112, True, False)
+            elif self.chef2.tiene_plato==False:
+                self.chef2=Chef(self.chef2.x, self.chef2.y, 0, 112, False, False)
 
     def draw(self):
         """ Dibuja el tablero de comandas superior, cada casilla de la cocina y los chefs """
