@@ -96,14 +96,11 @@ class Chef:
         # del chef es menor que el tamaño del tablero. Será
         # la coordenada x del chef más el ancho del sprite. El
         # ancho del sprite es el cuarto elemento de la tupla de la imagen.
-        if direccion == "derecha" and self.x + self.imagen[3] < tamaño_x_tablero:
+        if direccion == "derecha" and self.x + self.imagen[3]<tamaño_x_tablero:
            self.x += 1
-    
         elif direccion == "izquierda" and self.x > 0:
           self.x -= 1
-
-        elif direccion == "arriba" and self.y > 0:
+        elif direccion == "arriba" and self.y>48  and self.y<96 or direccion=="arriba" and self.y>112 and self.y<160:
           self.y -= 1
-
-        elif direccion == "abajo" and self.y + self.imagen[4] < tamaño_y_tablero:
+        elif direccion == "abajo" and self.y+16<tamaño_y_tablero-16 and self.y>96 or direccion=="abajo" and self.y>32 and self.y<80:
           self.y += 1
