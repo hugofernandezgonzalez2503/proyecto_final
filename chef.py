@@ -17,9 +17,9 @@ class Chef:
             self.imagen = (0, imagen_x, imagen_y, 16, 16, 2)
         valor=0
         if valor == 1:
-            self.tiene_plato = True
+            self.plato = True
         else:
-            self.tiene_plato = False
+            self.plato = False
 
     @property
     def x(self) -> int:
