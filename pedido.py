@@ -27,7 +27,7 @@ RECETAS_CONFIG={
         "tiempo": 60*FPS,
         "puntos": 12,
         "penalizacion": 6,
-        "imagen_plato": (0, 0, 48, 16, 16),
+        "imagen_plato": (0, 48, 48, 16, 16),
     },
 }
 

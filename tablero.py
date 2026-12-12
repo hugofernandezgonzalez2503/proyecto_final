@@ -37,7 +37,7 @@ FILA_ENCIMERA_ABAJO=8
 # Sprites (banco, u, v, ancho, alto) de platos, recetas e ingredientes
 IMG_PLATO_VACIO=(0, 0, 48, 16, 16)
 IMG_GAZPACHO=(0, 16, 48, 16, 16)
-IMG_TRITURADO=(0, 32, 48, 16, 16)
+IMG_TRITURADO=(0, 80, 48, 16, 16)
 IMG_TORTILLA=(0, 32, 48, 16, 16)
 IMG_HUEVOS_ROTOS=(0, 48, 48, 16, 16)
 IMG_QUEMADO=(0, 64, 48, 16, 16)
@@ -107,6 +107,8 @@ class Tablero:
 
         # Estado de puntuación, fallos, nivel y reloj
         self.__puntos=0
+        self.__puntos_maximos=0
+        self.__estrellas=0
         self.__fallos=0
         self.__nivel=1
         self.__tiempo_restante=TIEMPO_SERVICIO
@@ -335,6 +337,10 @@ class Tablero:
         self.__fallos+=1
         if self.__fallos>=MAX_FALLOS:
             self.__game_over=True
+
+    def __calcular_estrellas(self):
+        """Clase privada que calcula el numero de estrellas que se obtienen en funcion de los puntos que se han conseguido y los que podrian haber conseguido"""
+
 
     def update(self):
         """Actualiza la lógica completa del servicio en cada fotograma."""
