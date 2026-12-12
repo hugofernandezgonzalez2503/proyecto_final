@@ -1,106 +1,164 @@
+import pyxel
+from plato import Plato
+
+# Constantes del sprite y límites de las zonas de suelo (en píxeles)
+TAM_CHEF=16
+COLOR_TRANSPARENTE=2
+Y_MIN_ZONA_ARRIBA=48
+Y_MAX_ZONA_ARRIBA=80
+Y_MIN_ZONA_ABAJO=112
+Y_MAX_ZONA_ABAJO=144
+
+# Coordenadas U de los sprites según dirección y estado (sin plato / con plato)
+SPRITES_SIN_PLATO={
+    "abajo": (0, False),
+    "arriba": (16, False),
+    "derecha": (32, False),
+    "izquierda": (32, True),
+}
+
+SPRITES_CON_PLATO={
+    "abajo": (48, False),
+    "arriba": (64, False),
+    "derecha": (80, False),
+    "izquierda": (80, True),
+}
+
+
 class Chef:
-    """ Una primera versión de la clase «Chef» para el proyecto final. Solo
-    contiene propiedades y métodos de asignación. Puede que tenga un plato o puede que no """
-    def __init__(self, x:int, y:int, imagen_x:int, imagen_y:int, plato:bool, invertir: bool):
-        """self.x indica la posicion x del chef en el tablero
-        self.y indica la posicion y del chef en el tablero
-        imagen_x e imagen_y son las coordenadas para elegir la imagen que queremos usar de resources"""
+    """Representa un chef del juego Service Rush.
+
+    Gestiona su posición en el suelo de su zona, su dirección, el plato que
+    lleva en la mano y la actualización de su sprite en pantalla.
+    """
+
+    def __init__(
+        self,
+        x: int,
+        y: int,
+        imagen_x: int,
+        imagen_y: int,
+        plato=None,
+        invertir: bool=False,
+    ):
+        """Inicializa un chef con su posición, sprite base y plato inicial.
+
+        :param x: coordenada X inicial en píxeles dentro del tablero
+        :param y: coordenada Y inicial en píxeles dentro del tablero
+        :param imagen_x: coordenada U inicial del sprite en resources
+        :param imagen_y: coordenada V base de la fila de sprites del chef
+        :param plato: objeto Plato inicial o None si empieza con las manos vacías
+        :param invertir: True si el sprite inicial debe dibujarse invertido
+        """
+        if not isinstance(imagen_x, int) or not isinstance(imagen_y, int):
+            raise TypeError("imagen_x e imagen_y deben ser enteros")
+        if not isinstance(invertir, bool):
+            raise TypeError("invertir debe ser bool")
+
+        self.__v_sprite=imagen_y
+        self.__direccion="abajo"
+        ancho_inicial=-TAM_CHEF if invertir else TAM_CHEF
+        self.__imagen=(0, imagen_x, imagen_y, ancho_inicial, TAM_CHEF, COLOR_TRANSPARENTE)
+        self.__plato=None
+
         self.x=x
         self.y=y
-        self.imagen_x=imagen_x
-        self.imagen_y=imagen_y
         self.plato=plato
-        self.invertir=invertir
-        if invertir==True:
-            self.imagen = (0, imagen_x, imagen_y, -16, 16, 2)
-        else:
-            self.imagen = (0, imagen_x, imagen_y, 16, 16, 2)
-        valor=0
-        if valor == 1:
-            self.plato = True
-        else:
-            self.plato = False
 
     @property
     def x(self) -> int:
+        """Devuelve la coordenada X del chef en píxeles."""
         return self.__x
-
-    @property
-    def y(self) -> int:
-        return self.__y
-
-    @property
-    def imagen(self) -> tuple:
-        return self.__imagen
-
-    @property
-    def tiene_plato(self) -> bool:
-        return self.__tiene_plato
 
     @x.setter
     def x(self, x: int):
         if not isinstance(x, int):
             raise TypeError("La posición x tiene que ser int")
-        elif x < 0:
+        if x<0:
             raise ValueError("La x no puede ser negativa")
-        else:
-            self.__x = x
+        self.__x=x
+
+    @property
+    def y(self) -> int:
+        """Devuelve la coordenada Y del chef en píxeles."""
+        return self.__y
 
     @y.setter
     def y(self, y: int):
         if not isinstance(y, int):
             raise TypeError("La posición y tiene que ser int")
-        elif y < 0:
+        if y<0:
             raise ValueError("La y no puede ser negativa")
-        else:
-            self.__y = y
+        self.__y=y
 
-    @imagen.setter
-    def imagen(self, imagen: tuple):
-        if not isinstance(imagen, tuple):
-            raise TypeError("La imagen tiene que ser una tupla")
-        elif len(imagen) != 6:
-            raise ValueError("La imagen tiene que ser una tupla con 6 elementos")
-        else:
-            self.__imagen = imagen
+    @property
+    def direccion(self) -> str:
+        """Devuelve la dirección hacia la que mira el chef."""
+        return self.__direccion
 
-    @tiene_plato.setter
-    def tiene_plato(self, plato: bool):
-        if not isinstance(plato, bool):
-            raise TypeError("El atributo plato tiene que ser bool")
-        else:
-            self.__tiene_plato = plato
+    @property
+    def imagen(self) -> tuple:
+        """Devuelve la tupla del sprite actual del chef."""
+        return self.__imagen
 
+    @property
+    def plato(self):
+        """Devuelve el objeto Plato que lleva el chef o None si tiene las manos vacías."""
+        return self.__plato
+
+    @plato.setter
+    def plato(self, plato):
+        if plato is not None and not isinstance(plato, Plato):
+            raise TypeError("El atributo plato debe ser un objeto Plato o None")
+        self.__plato=plato
+        self.__actualizar_imagen()
+
+    def __actualizar_imagen(self):
+        """Actualiza la tupla del sprite según la dirección y si lleva plato."""
+        tabla=SPRITES_CON_PLATO if self.__plato is not None else SPRITES_SIN_PLATO
+        u, invertir=tabla[self.__direccion]
+        ancho=-TAM_CHEF if invertir else TAM_CHEF
+        self.__imagen=(0, u, self.__v_sprite, ancho, TAM_CHEF, COLOR_TRANSPARENTE)
 
     def mover(self, direccion: str, tamaño_x_tablero: int, tamaño_y_tablero: int):
-        """"""
-        DIRECTIONS = ("izquierda", "derecha", "arriba", "abajo")
-        # Comprobación del tipo y el valor de los parámetros
+        """Desplaza al chef 1 píxel en la dirección indicada sin salir de su zona.
+
+        :param direccion: 'izquierda', 'derecha', 'arriba' o 'abajo'
+        :param tamaño_x_tablero: ancho del tablero en píxeles
+        :param tamaño_y_tablero: alto del tablero en píxeles
+        """
+        DIRECTIONS=("izquierda", "derecha", "arriba", "abajo")
         if not isinstance(direccion, str):
             raise TypeError("La dirección debe ser una cadena de caracteres")
-        elif not isinstance(tamaño_x_tablero, int):
-            raise TypeError("tamaño_x_tablero debe ser un número entero")
-        elif tamaño_x_tablero < 1:
-            raise ValueError("El tamaño_x_tablero debe ser un entero positivo")
-        elif not isinstance(tamaño_y_tablero, int):
-            raise TypeError("tamaño_y_tablero debe ser un número entero")
-        elif tamaño_y_tablero < 1:
-            raise ValueError("El tamaño_y_tablero debe ser un entero positivo")
-        elif direccion.lower() not in DIRECTIONS:
+        if not isinstance(tamaño_x_tablero, int) or tamaño_x_tablero<1:
+            raise ValueError("tamaño_x_tablero debe ser un entero positivo")
+        if not isinstance(tamaño_y_tablero, int) or tamaño_y_tablero<1:
+            raise ValueError("tamaño_y_tablero debe ser un entero positivo")
+
+        direccion=direccion.lower()
+        if direccion not in DIRECTIONS:
             raise ValueError("La dirección debe ser 'izquierda', 'derecha', 'arriba', 'abajo'")
-        # Convertimos la dirección a minúsculas para evitar problemas con las
-        # mayúsculas
-        direccion = direccion.lower()
-        # La posición (0, 0) del chef es la esquina superior izquierda del
-        # sprite. Podemos mover al chef hacia la derecha si la coordenada x más a la derecha
-        # del chef es menor que el tamaño del tablero. Será
-        # la coordenada x del chef más el ancho del sprite. El
-        # ancho del sprite es el cuarto elemento de la tupla de la imagen.
-        if direccion == "derecha" and self.x + self.imagen[3]<tamaño_x_tablero:
-           self.x += 1
-        elif direccion == "izquierda" and self.x > 0:
-          self.x -= 1
-        elif direccion == "arriba" and self.y>48  and self.y<96 or direccion=="arriba" and self.y>112 and self.y<160:
-          self.y -= 1
-        elif direccion == "abajo" and self.y+16<tamaño_y_tablero-16 and self.y>96 or direccion=="abajo" and self.y>32 and self.y<80:
-          self.y += 1
+
+        # Actualizamos la dirección y el sprite del chef
+        self.__direccion=direccion
+        self.__actualizar_imagen()
+
+        # Comprobamos colisiones con bordes, encimeras exteriores y barra central
+        if direccion=="derecha" and self.__x+TAM_CHEF<tamaño_x_tablero:
+            self.__x+=1
+        elif direccion=="izquierda" and self.__x>0:
+            self.__x-=1
+        elif direccion=="arriba" and (
+            (Y_MIN_ZONA_ARRIBA<self.__y<=Y_MAX_ZONA_ARRIBA)
+            or (Y_MIN_ZONA_ABAJO<self.__y<=Y_MAX_ZONA_ABAJO)
+        ):
+            self.__y-=1
+        elif direccion=="abajo" and (
+            (Y_MIN_ZONA_ARRIBA<=self.__y<Y_MAX_ZONA_ARRIBA)
+            or (Y_MIN_ZONA_ABAJO<=self.__y<Y_MAX_ZONA_ABAJO)
+        ):
+            self.__y+=1
+
+    def dibujar(self):
+        """Dibuja únicamente el sprite del chef (con o sin plato en la mano)."""
+        pyxel.blt(self.__x, self.__y, *self.__imagen)
