@@ -1,4 +1,5 @@
 import pyxel
+import random
 from chef import Chef
 
 # Constantes del escenario y el servicio (Sprint 1)
@@ -9,6 +10,8 @@ TAM_CASILLA=16
 FILAS=9
 COLUMNAS=12
 TIEMPO_SERVICIO=5400
+
+#Pedidos y sus constantes
 
 # Coordenadas (u, v)
 SPRITES_CASILLAS={
@@ -63,7 +66,8 @@ class Tablero:
         self.__puntos=0
         self.__fallos=0
         self.__tiempo_restante=TIEMPO_SERVICIO
-        self.__pedidos=[]
+        #Diccionario con cada pedido posible: (Tienpo para hacer el pedido en fotogramas, los puntos que suma, los puntos que resta)
+        self.__pedidos={"Gazpacho": (1440, 10, 5), "Tortilla de patatas": (1800, 12, 6), "Huevos rotos con chorizo": (1800, 12, 6)}
 
         # Creación de los dos chefs en sus posiciones iniciales
         self.chef1=Chef(self.ancho//2, 64, 0, 0, False, False)
@@ -170,6 +174,10 @@ class Tablero:
                 self.chef2=Chef(self.chef2.x, self.chef2.y, 48, 112, self.chef2.plato, False)
             elif self.chef2.plato==False:
                 self.chef2=Chef(self.chef2.x, self.chef2.y, 0, 112, self.chef2.plato, False)
+
+        #Cuenta atras de 3 minutos
+        if self.__tiempo_restante>0:
+            self.__tiempo_restante-=1
 
     def draw(self):
         """ Dibuja el tablero de comandas superior, cada casilla de la cocina y los chefs """

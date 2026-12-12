@@ -171,12 +171,4 @@ class Ingrediente:
 
     def dibujar(self):
         """Dibuja el ingrediente en pantalla según su estado actual."""
-        pyxel.blt(
-            self.x,
-            self.y,
-            self.__imagen[0],
-            self.__imagen[1],
-            self.__imagen[2],
-            self.__imagen[3],
-            self.__imagen[4],
-        )
+        pyxel.blt(self.x, self.y, self.__imagen[0], self.__imagen[1], self.__imagen[2], self.__imagen[3], self.__imagen[4],)
