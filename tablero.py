@@ -33,6 +33,7 @@ Y_ENCIMERA_ABAJO=144
 FILA_ENCIMERA_ARRIBA=0
 FILA_BARRA_CENTRAL=4
 FILA_ENCIMERA_ABAJO=8
+RECETAS_DISPONIBLES=("gazpacho", "tortilla", "huevos_rotos")
 
 # Sprites (banco, u, v, ancho, alto) de platos, recetas e ingredientes
 IMG_PLATO_VACIO=(0, 0, 48, 16, 16)
@@ -51,6 +52,12 @@ IMG_CEBOLLA_CORTADA=(0, 32, 32, 16, 16)
 IMG_CHORIZO_ENTERO=(0, 48, 16, 16, 16)
 IMG_CHORIZO_CORTADO=(0, 48, 32, 16, 16)
 IMG_HUEVO_ENTERO=(0, 64, 16, 16, 16)
+
+# Sprites (banco, u, v, ancho, alto) de las 3 imágenes de estrellas (1, 2 y 3 estrellas)
+# Ajusta (u, v, ancho, alto) a las coordenadas y tamaño exactos de tus 3 imágenes en resources.pyxres
+IMG_1_ESTRELLA=(0, 48, 96, 16, 16)
+IMG_2_ESTRELLAS=(0, 64, 96, 16, 16)
+IMG_3_ESTRELLAS=(0, 80, 96, 16, 16)
 
 # Coordenadas (u, v) de cada casilla fija del mapa en resources.pyxres
 SPRITES_CASILLAS={
@@ -105,10 +112,10 @@ class Tablero:
                 fila_actual.append(MAPA_COCINA[fila][col])
             self.__mapa.append(fila_actual)
 
-        # Estado de puntuación, fallos, nivel y reloj
+        # Estado de puntuación, puntos máximos, estrellas, fallos, nivel y reloj
         self.__puntos=0
         self.__puntos_maximos=0
-        self.__estrellas=0
+        self.__estrellas=1
         self.__fallos=0
         self.__nivel=1
         self.__tiempo_restante=TIEMPO_SERVICIO
@@ -302,15 +309,19 @@ class Tablero:
         objetivo_tiempo=RETRASO_PRIMER_PEDIDO+self.__pedidos_generados*self.__intervalo_pedidos
 
         if (self.__pedidos_generados<self.__pedidos_totales_nivel and len(self.__pedidos_activos)<MAX_PEDIDOS_ACTIVOS and transcurridos>=objetivo_tiempo):
-            receta_azar=random.choice(list(RECETAS_CONFIG.keys()))
-            self.__pedidos_activos.append(Pedido(receta_azar))
+            receta_azar=random.choice(RECETAS_DISPONIBLES)
+            nuevo_pedido=Pedido(receta_azar)
+            self.__pedidos_activos.append(nuevo_pedido)
+            self.__puntos_maximos+=nuevo_pedido.puntos
             self.__pedidos_generados+=1
 
         pendientes=[]
         for pedido in self.__pedidos_activos:
             pedido.update()
             if pedido.esta_caducado():
-                self.__puntos=max(0, self.__puntos-pedido.penalizacion)
+                self.__puntos=self.__puntos-pedido.penalizacion
+                if self.__puntos<0:
+                    self.__puntos=0
                 self.__fallos+=1
                 if self.__fallos>=MAX_FALLOS:
                     self.__game_over=True
@@ -324,19 +335,30 @@ class Tablero:
         :param receta_entregada: nombre de la receta del plato entregado o None
         """
         if receta_entregada is not None:
-            for i in range(len(self.__pedidos_activos)):
-                if self.__pedidos_activos[i].receta==receta_entregada:
-                    pedido=self.__pedidos_activos.pop(i)
+            encontrado=False
+            restantes=[]
+            for pedido in self.__pedidos_activos:
+                if not encontrado and pedido.receta==receta_entregada:
                     self.__puntos+=pedido.puntos
-                    return
+                    encontrado=True
+                else:
+                    restantes.append(pedido)
+            if encontrado:
+                self.__pedidos_activos=restantes
+                return
 
         self.__fallos+=1
         if self.__fallos>=MAX_FALLOS:
             self.__game_over=True
 
     def __calcular_estrellas(self):
-        """Clase privada que calcula el numero de estrellas que se obtienen en funcion de los puntos que se han conseguido y los que podrian haber conseguido"""
-
+        """Calcula las estrellas obtenidas (1, 2 o 3) según los puntos frente al máximo."""
+        if self.__puntos_maximos<=0 or self.__puntos<self.__puntos_maximos/3:
+            self.__estrellas=1
+        elif self.__puntos<self.__puntos_maximos:
+            self.__estrellas=2
+        else:
+            self.__estrellas=3
 
     def update(self):
         """Actualiza la lógica completa del servicio en cada fotograma."""
@@ -344,6 +366,7 @@ class Tablero:
             pyxel.quit()
 
         if self.__game_over:
+            self.__calcular_estrellas()
             return
 
         if self.__pausa_nivel>0:
@@ -358,6 +381,7 @@ class Tablero:
         if self.__tiempo_restante>0:
             self.__tiempo_restante-=1
         else:
+            self.__calcular_estrellas()
             self.__pausa_nivel=PAUSA_FIN_NIVEL
 
     def __dibujar_comandas(self):
@@ -371,18 +395,32 @@ class Tablero:
         pyxel.text(135, 18, f"TMP:{segundos}s", 10)
         pyxel.text(135, 25, f"NVL:{self.__nivel}", 11)
 
+    def __dibujar_imagen_estrellas(self, y: int):
+        """Dibuja la imagen correspondiente a 1, 2 o 3 estrellas centrada en pantalla."""
+        if self.__estrellas==1:
+            img=IMG_1_ESTRELLA
+        elif self.__estrellas==2:
+            img=IMG_2_ESTRELLAS
+        else:
+            img=IMG_3_ESTRELLAS
+
+        x=(ANCHO_PANTALLA-img[3])//2
+        pyxel.blt(x, y, img[0], img[1], img[2], img[3], img[4], COLOR_TRANSPARENTE)
+
     def __dibujar_mensajes_estado(self):
-        """Dibuja los carteles de Game Over o fin de nivel sobre el tablero."""
+        """Dibuja los carteles de Game Over o fin de nivel con puntuación y estrellas."""
         if self.__game_over:
-            pyxel.rect(42, 74, 108, 34, 0)
-            pyxel.rectb(42, 74, 108, 34, 8)
-            pyxel.text(76, 82, "GAME OVER", 8)
-            pyxel.text(64, 94, f"PUNTOS: {self.__puntos}", 7)
+            pyxel.rect(36, 62, 120, 56, 0)
+            pyxel.rectb(36, 62, 120, 56, 8)
+            pyxel.text(78, 68, "GAME OVER", 8)
+            pyxel.text(60, 78, f"PUNTOS: {self.__puntos}/{self.__puntos_maximos}", 7)
+            self.__dibujar_imagen_estrellas(92)
         elif self.__pausa_nivel>0:
-            pyxel.rect(36, 74, 120, 34, 0)
-            pyxel.rectb(36, 74, 120, 34, 10)
-            pyxel.text(56, 82, f"NIVEL {self.__nivel} COMPLETADO", 10)
-            pyxel.text(64, 94, f"PUNTOS: {self.__puntos}", 7)
+            pyxel.rect(34, 62, 124, 56, 0)
+            pyxel.rectb(34, 62, 124, 56, 10)
+            pyxel.text(56, 68, f"NIVEL {self.__nivel} COMPLETADO", 10)
+            pyxel.text(60, 78, f"PUNTOS: {self.__puntos}/{self.__puntos_maximos}", 7)
+            self.__dibujar_imagen_estrellas(92)
 
     def draw(self):
         """Dibuja el tablero de comandas, la cocina, los chefs y mensajes de estado."""
