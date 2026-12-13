@@ -267,7 +267,7 @@ class Tablero:
         # Teclas de acción: E para Chef 1 y - para Chef 2
         if pyxel.btnp(pyxel.KEY_E):
             self.__accion_chef(self.__chef1)
-        if pyxel.btnp(pyxel.KEY_MINUS) or pyxel.btnp(pyxel.KEY_KP_MINUS) or pyxel.btnp(pyxel.KEY_SLASH):
+        if pyxel.btnp(pyxel.KEY_RSHIFT):
             self.__accion_chef(self.__chef2)
 
     def __accion_chef(self, chef):
