@@ -12,15 +12,7 @@ class Ingrediente:
     y el sprite correspondiente a cada estado.
     """
 
-    def __init__(
-        self,
-        nombre: str,
-        necesita_corte: bool,
-        imagen_entero: tuple,
-        imagen_cortado: tuple=None,
-        x: int=0,
-        y: int=0,
-    ):
+    def __init__(self, nombre: str, necesita_corte: bool, imagen_entero: tuple, imagen_cortado: tuple=None, x: int=0, y: int=0):
         """Inicializa un ingrediente en estado entero (crudo).
 
         :param nombre: 'tomate', 'patata', 'cebolla', 'chorizo' o 'huevo'
@@ -168,13 +160,4 @@ class Ingrediente:
 
     def dibujar(self):
         """Dibuja el ingrediente en pantalla con fondo transparente."""
-        pyxel.blt(
-            self.x,
-            self.y,
-            self.__imagen[0],
-            self.__imagen[1],
-            self.__imagen[2],
-            self.__imagen[3],
-            self.__imagen[4],
-            COLOR_TRANSPARENTE,
-        )
+        pyxel.blt(self.x, self.y, self.__imagen[0], self.__imagen[1], self.__imagen[2], self.__imagen[3], self.__imagen[4], COLOR_TRANSPARENTE)

@@ -9,16 +9,7 @@ class Cajon(Estacion):
     Es una fuente ilimitada de un ingrediente crudo que se añade al plato del chef.
     """
 
-    def __init__(
-        self,
-        x: int,
-        y: int,
-        imagen: tuple,
-        nombre_ingrediente: str,
-        necesita_corte: bool,
-        imagen_entero: tuple,
-        imagen_cortado: tuple=None,
-    ):
+    def __init__(self, x: int, y: int, imagen: tuple, nombre_ingrediente: str, necesita_corte: bool, imagen_entero: tuple, imagen_cortado: tuple=None):
         """Inicializa el cajón con su posición, sprite y datos del ingrediente."""
         super().__init__(x, y, imagen)
 
@@ -52,11 +43,6 @@ class Cajon(Estacion):
         if not isinstance(chef.plato, Plato):
             return False
 
-        nuevo_ingrediente=Ingrediente(
-            self.__nombre_ingrediente,
-            self.__necesita_corte,
-            self.__imagen_entero,
-            self.__imagen_cortado,
-        )
+        nuevo_ingrediente=Ingrediente(self.__nombre_ingrediente, self.__necesita_corte, self.__imagen_entero, self.__imagen_cortado)
 
         return chef.plato.anadir_ingrediente(nuevo_ingrediente)

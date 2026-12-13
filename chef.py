@@ -32,15 +32,7 @@ class Chef:
     lleva en la mano y la actualización de su sprite en pantalla.
     """
 
-    def __init__(
-        self,
-        x: int,
-        y: int,
-        imagen_x: int,
-        imagen_y: int,
-        plato=None,
-        invertir: bool=False,
-    ):
+    def __init__(self, x: int, y: int, imagen_x: int, imagen_y: int, plato=None, invertir: bool=False):
         """Inicializa un chef con su posición, sprite base y plato inicial.
 
         :param x: coordenada X inicial en píxeles dentro del tablero
@@ -148,15 +140,9 @@ class Chef:
             self.__x+=1
         elif direccion=="izquierda" and self.__x>0:
             self.__x-=1
-        elif direccion=="arriba" and (
-            (Y_MIN_ZONA_ARRIBA<self.__y<=Y_MAX_ZONA_ARRIBA)
-            or (Y_MIN_ZONA_ABAJO<self.__y<=Y_MAX_ZONA_ABAJO)
-        ):
+        elif direccion=="arriba" and ((Y_MIN_ZONA_ARRIBA<self.__y<=Y_MAX_ZONA_ARRIBA) or (Y_MIN_ZONA_ABAJO<self.__y<=Y_MAX_ZONA_ABAJO)):
             self.__y-=1
-        elif direccion=="abajo" and (
-            (Y_MIN_ZONA_ARRIBA<=self.__y<Y_MAX_ZONA_ARRIBA)
-            or (Y_MIN_ZONA_ABAJO<=self.__y<Y_MAX_ZONA_ABAJO)
-        ):
+        elif direccion=="abajo" and ((Y_MIN_ZONA_ARRIBA<=self.__y<Y_MAX_ZONA_ARRIBA) or (Y_MIN_ZONA_ABAJO<=self.__y<Y_MAX_ZONA_ABAJO)):
             self.__y+=1
 
     def dibujar(self):

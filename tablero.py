@@ -301,11 +301,7 @@ class Tablero:
         transcurridos=TIEMPO_SERVICIO-self.__tiempo_restante
         objetivo_tiempo=RETRASO_PRIMER_PEDIDO+self.__pedidos_generados*self.__intervalo_pedidos
 
-        if (
-            self.__pedidos_generados<self.__pedidos_totales_nivel
-            and len(self.__pedidos_activos)<MAX_PEDIDOS_ACTIVOS
-            and transcurridos>=objetivo_tiempo
-        ):
+        if (self.__pedidos_generados<self.__pedidos_totales_nivel and len(self.__pedidos_activos)<MAX_PEDIDOS_ACTIVOS and transcurridos>=objetivo_tiempo):
             receta_azar=random.choice(list(RECETAS_CONFIG.keys()))
             self.__pedidos_activos.append(Pedido(receta_azar))
             self.__pedidos_generados+=1

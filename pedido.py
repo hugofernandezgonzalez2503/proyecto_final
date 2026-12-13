@@ -90,16 +90,7 @@ class Pedido:
         pyxel.rectb(x, y, ANCHO_COMANDA, ALTO_COMANDA, 7)
 
         # Icono del plato terminado en la esquina superior izquierda
-        pyxel.blt(
-            x+2,
-            y+1,
-            self.__imagen_plato[0],
-            self.__imagen_plato[1],
-            self.__imagen_plato[2],
-            self.__imagen_plato[3],
-            self.__imagen_plato[4],
-            COLOR_TRANSPARENTE,
-        )
+        pyxel.blt(x+2, y+1, self.__imagen_plato[0], self.__imagen_plato[1], self.__imagen_plato[2], self.__imagen_plato[3], self.__imagen_plato[4], COLOR_TRANSPARENTE)
 
         # Tiempo restante en segundos junto al icono del plato
         segundos=self.__tiempo_restante//FPS

@@ -12,12 +12,7 @@ class Plato:
     contener una receta ya preparada para entregar.
     """
 
-    def __init__(
-        self,
-        imagen_vacio: tuple=IMAGEN_PLATO_POR_DEFECTO,
-        x: int=0,
-        y: int=0,
-    ):
+    def __init__(self, imagen_vacio: tuple=IMAGEN_PLATO_POR_DEFECTO, x: int=0, y: int=0):
         """Inicializa un plato vacío.
 
         :param imagen_vacio: tupla (banco, u, v, ancho, alto) del plato vacío
@@ -167,16 +162,7 @@ class Plato:
 
     def dibujar(self):
         """Dibuja el plato en su superficie y, si tiene ingredientes crudos/cortados, los muestra encima."""
-        pyxel.blt(
-            self.x,
-            self.y,
-            self.imagen[0],
-            self.imagen[1],
-            self.imagen[2],
-            self.imagen[3],
-            self.imagen[4],
-            COLOR_TRANSPARENTE,
-        )
+        pyxel.blt(self.x, self.y, self.imagen[0], self.imagen[1], self.imagen[2], self.imagen[3], self.imagen[4], COLOR_TRANSPARENTE)
         # Cuando está apoyado en una superficie, se visualizan los ingredientes que lleva dentro
         if not self.tiene_receta_lista():
             for ing in self.__ingredientes:

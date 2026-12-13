@@ -98,14 +98,6 @@ class Estacion:
 
     def dibujar(self):
         """Dibuja la estación y, si tiene un objeto encima, lo dibuja sobre ella."""
-        pyxel.blt(
-            self._x,
-            self._y,
-            self._imagen[0],
-            self._imagen[1],
-            self._imagen[2],
-            self._imagen[3],
-            self._imagen[4],
-        )
+        pyxel.blt(self._x, self._y, self._imagen[0], self._imagen[1], self._imagen[2], self._imagen[3], self._imagen[4])
         if self._objeto is not None:
             self._objeto.dibujar()

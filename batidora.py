@@ -15,14 +15,7 @@ class Batidora(Estacion):
     en caso contrario.
     """
 
-    def __init__(
-        self,
-        x: int,
-        y: int,
-        imagen: tuple,
-        imagen_gazpacho: tuple,
-        imagen_triturado: tuple,
-    ):
+    def __init__(self, x: int, y: int, imagen: tuple, imagen_gazpacho: tuple, imagen_triturado: tuple):
         """Inicializa la batidora con su posición y los sprites de sus preparaciones."""
         super().__init__(x, y, imagen)
 
@@ -99,13 +92,4 @@ class Batidora(Estacion):
             imagen_prep=None
 
         if imagen_prep is not None:
-            pyxel.blt(
-                self._x,
-                self._y,
-                imagen_prep[0],
-                imagen_prep[1],
-                imagen_prep[2],
-                imagen_prep[3],
-                imagen_prep[4],
-                COLOR_TRANSPARENTE,
-            )
+            pyxel.blt(self._x, self._y, imagen_prep[0], imagen_prep[1], imagen_prep[2], imagen_prep[3], imagen_prep[4], COLOR_TRANSPARENTE)

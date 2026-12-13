@@ -8,13 +8,7 @@ class FuentePlatos(Estacion):
     Es una fuente ilimitada de platos vacíos accesible únicamente para el Chef 2.
     """
 
-    def __init__(
-        self,
-        x: int,
-        y: int,
-        imagen: tuple,
-        imagen_plato_vacio: tuple,
-    ):
+    def __init__(self, x: int, y: int, imagen: tuple, imagen_plato_vacio: tuple):
         """Inicializa la pila de platos con su posición, sprite y sprite del plato."""
         super().__init__(x, y, imagen)
 
