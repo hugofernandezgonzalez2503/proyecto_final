@@ -286,7 +286,10 @@ class Tablero:
         elif chef.direccion=="derecha":
             col+=1
 
-        estacion=self.__estaciones[fila][col] if 0<=fila<FILAS and 0<=col<COLUMNAS else None
+        if 0<=fila<FILAS and 0<=col<COLUMNAS:
+            estacion=self.__estaciones[fila][col]
+        else:
+            estacion=None
 
         # Si está pegado a encimera o barra central, detecta también esa casilla frontal
         if estacion is None:
@@ -309,7 +312,7 @@ class Tablero:
         objetivo_tiempo=RETRASO_PRIMER_PEDIDO+self.__pedidos_generados*self.__intervalo_pedidos
 
         if (self.__pedidos_generados<self.__pedidos_totales_nivel and len(self.__pedidos_activos)<MAX_PEDIDOS_ACTIVOS and transcurridos>=objetivo_tiempo):
-            receta_azar=random.choice(RECETAS_DISPONIBLES)
+            receta_azar=RECETAS_DISPONIBLES[random.randint(0, len(RECETAS_DISPONIBLES)-1)]
             nuevo_pedido=Pedido(receta_azar)
             self.__pedidos_activos.append(nuevo_pedido)
             self.__puntos_maximos+=nuevo_pedido.puntos

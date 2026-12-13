@@ -94,7 +94,10 @@ class Pedido:
 
         # Tiempo restante en segundos junto al icono del plato
         segundos=self.__tiempo_restante//FPS
-        color_tiempo=8 if segundos<=UMBRAL_TIEMPO_CRITICO else 10
+        if segundos<=UMBRAL_TIEMPO_CRITICO:
+            color_tiempo=8
+        else:
+            color_tiempo=10
         pyxel.text(x+22, y+6, f"{segundos}s", color_tiempo)
 
         # Nombre completo del pedido en la mitad inferior de la tarjeta

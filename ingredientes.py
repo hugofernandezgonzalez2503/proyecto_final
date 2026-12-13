@@ -152,7 +152,10 @@ class Ingrediente:
         return NotImplemented
 
     def __str__(self) -> str:
-        estado="cortado" if self.__cortado else "entero"
+        if self.__cortado==True:
+            estado="cortado"
+        else:
+            estado="entero"
         return self.nombre+" ("+estado+")"
 
     def __repr__(self) -> str:

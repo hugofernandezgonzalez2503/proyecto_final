@@ -49,7 +49,10 @@ class Chef:
 
         self.__v_sprite=imagen_y
         self.__direccion="abajo"
-        ancho_inicial=-TAM_CHEF if invertir else TAM_CHEF
+        if invertir==True:
+            ancho_inicial=-TAM_CHEF
+        else:
+            ancho_inicial=TAM_CHEF
         self.__imagen=(0, imagen_x, imagen_y, ancho_inicial, TAM_CHEF, COLOR_TRANSPARENTE)
         self.__plato=None
 
@@ -107,9 +110,15 @@ class Chef:
 
     def __actualizar_imagen(self):
         """Actualiza la tupla del sprite según la dirección y si lleva plato."""
-        tabla=SPRITES_CON_PLATO if self.__plato is not None else SPRITES_SIN_PLATO
+        if self.__plato is not None:
+            tabla=SPRITES_CON_PLATO
+        else:
+            tabla=SPRITES_SIN_PLATO
         u, invertir=tabla[self.__direccion]
-        ancho=-TAM_CHEF if invertir else TAM_CHEF
+        if invertir==True:
+            ancho=-TAM_CHEF
+        else:
+            ancho=TAM_CHEF
         self.__imagen=(0, u, self.__v_sprite, ancho, TAM_CHEF, COLOR_TRANSPARENTE)
 
     def mover(self, direccion: str, tamaño_x_tablero: int, tamaño_y_tablero: int):
